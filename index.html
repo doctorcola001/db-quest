@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据迷宫 · DB Quest — 数据库原理零基础闯关复习</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="topbar">
+      <div class="brand" id="btn-home" role="button" tabindex="0" title="返回世界地图">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <defs>
+              <linearGradient id="dbGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#818cf8"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="18" cy="9" rx="12" ry="5" fill="url(#dbGrad)"/>
+            <path d="M6 9v7c0 2.76 5.37 5 12 5s12-2.24 12-5V9" fill="none" stroke="#38bdf8" stroke-width="2.4"/>
+            <path d="M6 16v7c0 2.76 5.37 5 12 5s12-2.24 12-5v-7" fill="none" stroke="#818cf8" stroke-width="2.4"/>
+            <circle cx="27" cy="26" r="5" fill="#fbbf24"/>
+            <path d="M25.5 26l1.2 1.2 2.2-2.4" fill="none" stroke="#0f172a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">数据迷宫 <span class="brand-sub">DB QUEST</span></div>
+          <div class="brand-desc">数据库原理与MySQL · 零基础交互式闯关</div>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+        <div class="hud-pill" title="已掌握知识点">
+          <span class="hud-icon">📘</span>
+          <span class="hud-label">知识点</span>
+          <strong id="hud-mastered">0/0</strong>
+        </div>
+        <div class="hud-pill" title="通关星数">
+          <span class="hud-icon">⭐</span>
+          <span class="hud-label">星数</span>
+          <strong id="hud-stars">0/21</strong>
+        </div>
+        <div class="hud-pill hud-xp" title="冒险经验值">
+          <span class="hud-icon">⚡</span>
+          <span class="hud-label">XP</span>
+          <strong id="hud-xp">0</strong>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btn-mistakes" title="查看错题本">
+          📕 错题本 <span class="badge-count" id="hud-mistakes-count">0</span>
+        </button>
+        <button class="btn btn-ghost btn-sm" id="btn-cheatsheet" title="考前速查宝典">
+          🗺️ 考点总览
+        </button>
+        <button class="btn btn-primary btn-sm" id="btn-boss-exam" title="进入期末全真模拟考场">
+          👑 全真模拟Boss战
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="main-view" class="main-view"></main>
+
+    <!-- Modal Container -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="modal-title">标题</h3>
+          <button class="btn-icon" id="modal-close" aria-label="关闭">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- Modular scripts (file:// compatible, zero external build needed) -->
+  <script src="data/chapters_1_3.js"></script>
+  <script src="data/chapters_4_7.js"></script>
+  <script src="data/exam_bank.js"></script>
+  <script src="labs/labs_1_3.js"></script>
+  <script src="labs/labs_4_7.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
